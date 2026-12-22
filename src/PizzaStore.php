@@ -3,12 +3,7 @@ declare(strict_types=1);
 
 namespace Pizzeria;
 
-use InvalidArgumentException;
-use Pizzeria\Pizzas\CheesePizza;
-use Pizzeria\Pizzas\PepperoniPizza;
-use Pizzeria\Pizzas\VeggiePizza;
-
-class PizzaStore
+abstract class PizzaStore
 {
     public function orderPizza(string $type): Pizza
     {
@@ -19,13 +14,8 @@ class PizzaStore
         return $pizza;
     }
 
-    public function createPizza(string $type): Pizza
-    {
-        return match ($type) {
-            'cheese' => new CheesePizza(),
-            'pepperoni' => new PepperoniPizza(),
-            'veggie' => new VeggiePizza(),
-            default => throw new InvalidArgumentException('Неизвестный тип пиццы: ' . $type),
-        };
-    }
+    /**
+     * Каждый магазин сам решает, какую пиццу создать по типу.
+     */
+    abstract public function createPizza(string $type): Pizza;
 }
